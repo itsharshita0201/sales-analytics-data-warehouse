@@ -1,0 +1,1 @@
+Day 1 setup: Postgres working and project initialized
