@@ -1,6 +1,8 @@
 
 --Raw Orders 
 
+CREATE SCHEMA IF NOT EXISTS raw;
+
 create table raw_orders(
     order_id Text,
     order_date DATE,
