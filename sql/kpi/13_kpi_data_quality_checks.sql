@@ -43,3 +43,5 @@ create or replace view kpi_missing_targets as
          else 'OK'
       End as kpi_health_status
  from kpi_sales_vs_target;
+
+ --SELECT * FROM kpi_health_check LIMIT 10;

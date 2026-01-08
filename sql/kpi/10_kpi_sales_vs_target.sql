@@ -26,18 +26,10 @@ group by
     /*
 Day 5 – Step 1: Sales vs Target KPI
 
-Purpose:
-Compare actual sales against predefined sales targets at a monthly
-and category level to measure business performance.
+One row per month + category
 
-What we did:
-- Aggregated actual sales from the fact table to month and category grain
-- Joined aggregated actuals with monthly category-level sales targets
-- Calculated variance (actual_sales - target_sales)
-- Ensured both actuals and targets are at the same grain to avoid duplication
+Compares actual vs target
 
-Outcome:
-Provides a reliable KPI showing whether each category met, exceeded,
-or missed its sales targets for each month.
+LEFT JOIN ensures sales still show even if target is missing
 */
 

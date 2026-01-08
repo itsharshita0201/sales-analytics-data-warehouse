@@ -1,19 +1,26 @@
-# Sales Analytics Data Warehouse (PostgreSQL)
-This project demonstrates an end-to-end sales analytics pipeline built using PostgreSQL.
+# End-to-End SQL Analytics Pipeline (PostgreSQL)
 
-Raw sales data is transformed through raw, staging, dimension, and fact layers into a structured data warehouse, following real-world analytics and data modeling principles.
+This project builds a **complete analytics pipeline** using SQL and PostgreSQL.
 
-The final layer focuses on business KPIs such as Sales vs Target, Variance, and Profit Margin, enabling meaningful performance analysis and reporting.
+We start from **raw CSV files**, clean and transform the data step by step, model it into **facts and dimensions**, generate **business KPIs**, and finally run **data quality checks** to validate everything.
+
+This mirrors how real analytics teams build reliable, production-ready data systems.
+
 
 ## Architecture & Data Flow
 Analytics_Project/
 │
+├── data/
+│   └── raw/                 # Source CSV files
+│
 ├── sql/
-│ ├── raw/
-│ ├── staging/
-│ ├── dimensions/
-│ ├── facts/
-│ └── kpi/
+│   ├── raw/                 # Raw table creation & data load
+│   ├── staging/             # Data cleaning & standardization
+│   ├── dimensions/          # Dimension tables
+│   ├── facts/               # Fact tables & aggregates
+│   ├── dq/                  # Data quality checks
+│   ├── kpi/                 # Business KPI views
+│   └── run_pipeline.sql     # End-to-end pipeline execution
 │
 ├── README.md
 
@@ -28,7 +35,7 @@ Analytics_Project/
 
 * Cleans raw data
 * Standardizes formats (dates, strings, numbers)
-* Removes obvious data quality issues
+* Prepare data for modeling
 
 ### Dimension Layer
 Contains descriptive tables such as:
@@ -44,9 +51,21 @@ Includes:
 * Transactional fact table (row-level sales data)
 * Aggregated fact table (summarized sales for analytics)
 
-### KPI Layer
+### Data Quality(DQ) Checks
+ Data quality is validated at multiple stages:
+  * Raw row count validation
+  * Staging null checks
+  * Dimension key validation
+  * Orphan record checks
+  * KPI regression checks
+  * Negative profit monitoring
 
-Business-facing SQL views designed for reporting.
+These checks ensure KPIs are built on trusted data.
+
+### KPI Layer (Business Views)
+
+- Create business metrics as SQL views
+- Keep KPIs reproducible and queryable
 
 Examples:
 * Sales vs Target
@@ -59,6 +78,12 @@ These KPIs are implemented using SQL views for easy consumption by:
 - Excel
 - Reporting dashboards
 
+## How to Run the Full Pipeline
+
+\cd D:/Analytics_Project/sql
+\i run_pipeline.sql
+
+
 ## Tools & Technology
 
 * Database: PostgreSQL
@@ -67,8 +92,10 @@ These KPIs are implemented using SQL views for easy consumption by:
 
 ## Design Concepts
 
-* Star Schema
-* Fact & Dimension modeling
+* Analytics data modeling (Star Schema)
+* Fact & Dimension design
 * Transactional vs Aggregated Facts
-* Analytical SQL
+* Data quality validation
 * KPI-driven reporting
+* DE-style pipeline execution
+
